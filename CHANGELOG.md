@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- EverlookDB's Dungeons page shows how many runs of a dungeon you've had this hour, when both addons are installed.
+
 ## v0.1.0 (2026-12-22)
 
 - First version: counts how many times you entered each dungeon this hour, against the limit of 5, and says when the next run opens.

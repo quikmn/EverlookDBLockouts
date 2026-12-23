@@ -331,6 +331,18 @@ step("every page opens and draws with runs, lockouts and alts", function()
 	eq(#errors(), 0, "errors: " .. tostring(errors()[1]))
 end)
 
+step("EverlookDB's Dungeons page can ask how many runs of a dungeon this hour", function()
+	fresh()
+	local page = LibStub("EverlookUI-1").homePages and LibStub("EverlookUI-1").homePages.EverlookDBLockouts
+	check(page and page.runs, "no runs on its home page")
+	local n, cap = page.runs(429)
+	eq(n, 0); eq(cap, 5)
+	G.Go(G.DM); G.Go(nil); G.Reset(G.DM); G.Go(G.DM); G.Go(nil)
+	n, cap = page.runs(429)
+	eq(n, 2, "runs this hour"); eq(cap, 5)
+	eq((page.runs(36)), 0, "another dungeon")
+end)
+
 step("resetting the settings keeps the history", function()
 	fresh(); G.Go(G.DM); G.Go(nil); ns.db.cap = 10
 	SlashCmdList.EVERLOOKLOCKOUTS("reset"); SlashCmdList.EVERLOOKLOCKOUTS("reset")

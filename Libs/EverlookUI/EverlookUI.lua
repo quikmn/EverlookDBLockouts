@@ -79,7 +79,7 @@
 -- StartMoving/StartSizing in every window of ours (see "Moving and resizing windows"): the window follows the mouse,
 -- is held by its top left corner and nothing else places it while it moves. "/x debug moves" prints the move log.
 local LIB_ADDON = ... -- the folder of the addon whose copy this is (its Media\ sits next to this file)
-local MAJOR, MINOR = "EverlookUI-1", 35
+local MAJOR, MINOR = "EverlookUI-1", 36
 local UI = LibStub:NewLibrary(MAJOR, MINOR)
 if not UI then return end
 UI.version = MINOR
@@ -2330,11 +2330,13 @@ function UI.TextArea(parent, width, height)
 	box:SetScript("OnCursorChanged", function(_, _, y, _, h)
 		y = -y
 		local top = scroll:GetVerticalScroll()
-		if y < top then want = y
-		elseif y + h > top + scroll:GetHeight() then want = y + h - scroll:GetHeight()
+		local to
+		if y < top then to = y
+		elseif y + h > top + scroll:GetHeight() then to = y + h - scroll:GetHeight()
 		else want = nil return end
-		setScroll(want)
-		if math.abs(scroll:GetVerticalScroll() - want) < 1 then want = nil end
+		want = to
+		setScroll(to) -- may run OnSizeChanged below, which clears want
+		if math.abs(scroll:GetVerticalScroll() - to) < 1 then want = nil end
 	end)
 	box:HookScript("OnSizeChanged", function()
 		update()

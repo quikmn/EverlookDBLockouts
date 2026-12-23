@@ -262,6 +262,12 @@ if UI.RegisterHomePage then
 		},
 		open = function() app:Open("hour") end,
 		settings = function() app:Open("settings") end,
+		-- for EverlookDB's Dungeons page: runs of a dungeon this hour, and the limit (by instance map ID)
+		runs = function(map)
+			if not (ns.data and ns.char) then return nil end
+			local st = ns.StatusOf(map)
+			return st.n, st.cap
+		end,
 	})
 end
 

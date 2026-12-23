@@ -16,7 +16,8 @@ its own count.
 ## Where it shows
 
 A small box you can drag. Its minus sign folds it into a minimap button; a click on the button brings it back. With
-EverlookDB Bar loaded it is a plugin on the bar instead. Any LibDataBroker bar can show it.
+EverlookDB Bar loaded it is a plugin on the bar instead. Any LibDataBroker bar can show it. EverlookDB's Dungeons page
+(`/edb`) shows a dungeon's count too.
 
 ## Data
 
