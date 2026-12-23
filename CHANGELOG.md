@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## v0.1.1 (2026-12-23)
 
 - EverlookDB's Dungeons page shows how many runs of a dungeon you've had this hour, when both addons are installed.
 

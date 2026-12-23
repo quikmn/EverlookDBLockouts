@@ -2,7 +2,7 @@
 ## Title: EverlookDB Lockouts
 ## Notes: Counts your dungeon runs against the hourly limit, keeps a history, and lists raid lockouts. /elock
 ## Author: quikmn
-## Version: 0.1.0
+## Version: 0.1.1
 ## SavedVariables: EverlookDBLockoutsDB
 ## OptionalDeps: EverlookBar
 ## IconTexture: Interface\Icons\INV_Misc_PocketWatch_01
